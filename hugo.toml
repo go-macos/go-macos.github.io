@@ -205,6 +205,13 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   result = "Compute kernels on the GPU, compiled from Metal Shading Language at RUN TIME by the system compiler — no build step, no toolchain, nothing shipped but a source string. On a chip with unified memory a buffer's bytes are the bytes the GPU reads, so nothing is uploaded or downloaded. Measured on an M4 Max, a 4K frame of image work: 65 ms and 82 ms of processor time on sixteen cores, against 4 ms and 0.16 ms here. Submit returns at once, so the CPU records the next frame while the GPU draws this one, and a frame costs 22 allocations."
 
 [[params.repos]]
+  name = "metallib"
+  reach = "Mach-O and fat .metallib files, read in pure Go"
+  role = "GPU shader libraries"
+  used_by = "its CLI, agxdis, disassembles Apple GPU machine code"
+  result = "Reads Apple .metallib Metal shader libraries (Mach-O or fat archives holding AIR bitcode and Apple GPU code) and disassembles Apple GPU (AGX, G13) machine code. v0.1.0."
+
+[[params.repos]]
   name = "coreml"
   reach = "CoreML, CoreVideo"
   role = "neural engine"
