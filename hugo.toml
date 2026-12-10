@@ -209,7 +209,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   reach = "Metal binary archives (fat Mach-O with GPU slices), read in pure Go"
   role = "GPU shader libraries"
   used_by = "no consumer wired yet — planned: go-blas/ozakimetal#8"
-  result = "Pure-Go reader for Metal binary archives (.metallib) and a disassembler for Apple GPU (G13) machine code, with the CLI agxdis. v0.2.0."
+  result = "Pure-Go reader for Metal binary archives (.metallib) and a disassembler for Apple GPU machine code (G13 for M1; known subset of G15 for M3), with the CLI agxdis. v0.3.0."
 
 [[params.repos]]
   name = "coreml"
