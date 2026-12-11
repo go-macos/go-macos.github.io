@@ -209,7 +209,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   reach = "Metal binary archives (fat Mach-O with GPU slices), read in pure Go"
   role = "GPU shader libraries"
   used_by = "no consumer wired yet — planned: go-blas/ozakimetal#8"
-  result = "Pure-Go reader for Metal binary archives (.metallib) and a disassembler for Apple GPU machine code (G13 for M1; known subset of G15 for M3), with the CLI agxdis. v0.3.0."
+  result = "Pure-Go reader for Metal binary archives (.metallib) and a disassembler for Apple GPU machine code (G13 for M1; known subset of G15 for M3), with the CLI agxdis. Since v0.4.0 it also assembles: isa/g13.Assemble turns text into bytes (the inverse of the disassembler), package asm is a typed Go assembler, and the CLI agxas writes the binary. Round trip on the Mesa corpus: 555 of 555 lines (533 byte-identical, 21 long-form, 1 alias), 0 allocations per Assemble, fuzzed. Only G13 (M1) is assembled; G15 is refused. v0.4.0."
 
 [[params.repos]]
   name = "coreml"
