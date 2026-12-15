@@ -58,7 +58,7 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   reach = "ScreenCaptureKit, via ebitengine/purego"
   role = "capture"
   used_by = "go-xrkit/desk streams the screens it draws through it"
-  result = "Enumerate displays and windows and stream their pixels as borrowed BGRA, allocation-free per frame. Frames arrive only when something changes, as ScreenCaptureKit is change-driven. Capturing another process's content needs the Screen Recording grant and says so in the error; capturing your OWN window needs no grant at all, which is how its live tests prove themselves on a machine that never granted one."
+  result = "Enumerate displays and windows and stream their pixels as borrowed BGRA, allocation-free per frame. Frames arrive only when something changes, as ScreenCaptureKit is change-driven. Capturing another process's content needs the Screen Recording grant and says so in the error; capturing your OWN window needs no grant at all, which is how its live tests prove themselves on a machine that never granted one. `sccheck -app <name|bundle-id>` captures an application's main window to a PNG, even behind other windows."
 [[params.repos]]
   name = "virtualdisplay"
   reach = "PRIVATE CoreGraphics CGVirtualDisplay classes, via ebitengine/purego"
