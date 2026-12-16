@@ -120,6 +120,12 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   used_by = "go-xrkit/desk hangs its 👓 menu there"
   result = "An item in the menu bar — what everyone calls a tray icon — from pure Go. A row carries a title, an optional key equivalent and a Go func; an empty row is a separator. It matters most for a program with no window of its own, or one whose window is not there yet: the menu is where a person clicks when there is nothing else to click."
 [[params.repos]]
+  name = "authorization"
+  reach = "Security framework Authorization Services, via ebitengine/purego"
+  role = "administrator rights"
+  used_by = "no program yet"
+  result = "Ask for administrator rights through the system dialog (password or Touch ID) and run one tool as root, from pure Go. The call it rests on, AuthorizationExecuteWithPrivileges, has been deprecated since macOS 10.7 and its replacements need a Developer ID signature, so the README says so. The tool's exit status is not available: it has to report its outcome on stdout and the caller has to verify the effect."
+[[params.repos]]
   name = "notch"
   reach = "NSPanel, NSScreen safe-area insets and auxiliary areas, via go-macos/objc"
   role = "notch"
