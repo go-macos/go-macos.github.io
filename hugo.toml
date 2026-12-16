@@ -120,6 +120,12 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   used_by = "go-xrkit/desk hangs its 👓 menu there"
   result = "An item in the menu bar — what everyone calls a tray icon — from pure Go. A row carries a title, an optional key equivalent and a Go func; an empty row is a separator. It matters most for a program with no window of its own, or one whose window is not there yet: the menu is where a person clicks when there is nothing else to click."
 [[params.repos]]
+  name = "notch"
+  reach = "NSPanel, NSScreen safe-area insets and auxiliary areas, via go-macos/objc"
+  role = "notch"
+  used_by = "its own CLI, `notch info` and `notch show`; no other program yet"
+  result = "Puts a panel in and around the MacBook notch from pure Go. It reads where the notch is from the screen's safe area and the two auxiliary areas either side of it, then shows a borderless panel there with ears left and right and a body that drops out of the notch when expanded: text, an SF Symbol, a progress bar, buttons. A screen without a notch gets a virtual one so the same code runs on an external display. Measured on a notched MacBook: notch at x=918 y=1291, 220 by 38 points, and the panel read back from AppKit at that rectangle at window level 25. Music now-playing is deliberately not in it; a Content interface is the seam where it would plug in."
+[[params.repos]]
   name = "pointer"
   reach = "CGWarpMouseCursorPosition and CGEventGetLocation, via ebitengine/purego"
   role = "pointer"
