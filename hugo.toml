@@ -162,6 +162,12 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   used_by = "go-downloader/godl ships as an .app built by it"
   result = "Says whether the running process is inside an .app, and assembles one around an executable. It touches no framework at all, which is the point: a bundle assembler is needed in a BUILD, on whatever machine the build runs on, so this one compiles and is tested on linux and windows too. What it encodes is that a bare executable is not an application on this system — asked for from outside a bundle, a status item is asked for by nobody, appears nowhere, and the process ends without complaining."
 [[params.repos]]
+  name = "tartrunner"
+  reach = "Tart virtual machines and the GitHub Actions self-hosted runner, no framework"
+  role = "macOS CI"
+  used_by = "go-macos/appbundle, go-macos/notchd and its own CI"
+  result = "Runs macOS GitHub Actions jobs on a local Apple Silicon Mac, each in a throw-away Tart VM cloned from a baked image and destroyed after the job, because hosted macos-latest jobs are often never acquired. The runner group admits one pinned reusable workflow (darwin.yml), which takes no secret, so a repository cannot put an arbitrary job on the host. The README states what stays risky: a root-owned softnet copy that lets a job run as the user start the network helper with arbitrary arguments, and egress through whatever VPN the host uses."
+[[params.repos]]
   name = "brightness"
   reach = "DisplayServicesGet/SetBrightness — a PRIVATE framework, looked up at run time"
   role = "backlight"
