@@ -165,8 +165,8 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "tartrunner"
   reach = "Tart virtual machines and the GitHub Actions self-hosted runner, no framework"
   role = "macOS CI"
-  used_by = "go-macos/appbundle, go-macos/notchd and its own CI"
-  result = "Runs macOS GitHub Actions jobs on a local Apple Silicon Mac, each in a throw-away Tart VM cloned from a baked image and destroyed after the job, because hosted macos-latest jobs are often never acquired. The runner group admits one pinned reusable workflow (darwin.yml), which takes no secret, so a repository cannot put an arbitrary job on the host. The README states what stays risky: a root-owned softnet copy that lets a job run as the user start the network helper with arbitrary arguments, and egress through whatever VPN the host uses."
+  used_by = "the go-macos repositories its runner group names, through one pinned reusable workflow"
+  result = "Runs macOS GitHub Actions jobs on a local Apple Silicon Mac, each in a throw-away Tart VM cloned from a baked image and destroyed after the job, because hosted macos-latest jobs are often never acquired. The runner group admits one pinned reusable workflow (darwin.yml), which takes no secret, so a repository cannot put an arbitrary job on the host. The README states what stays risky: a root-owned softnet copy that any process of the admin group, a job that escaped its VM included, can run as root with arguments of its choosing."
 [[params.repos]]
   name = "brightness"
   reach = "DisplayServicesGet/SetBrightness — a PRIVATE framework, looked up at run time"
