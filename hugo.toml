@@ -177,8 +177,8 @@ disableKinds = ["taxonomy", "term", "RSS", "sitemap", "404"]
   name = "launchagent"
   reach = "a plist in ~/Library/LaunchAgents, or SMAppService through go-macos/servicemanagement"
   role = "start at login"
-  used_by = "go-downloader/godl, behind `godl config startup on`"
-  result = "Keeps a program running across logouts and restarts, by whichever of the two mechanisms this process can actually use — SMAppService inside an application bundle, the legacy plist everywhere else, and it says which one it used. A refusal falls back AND reports itself, because failing outright would stop a working program working the day it gained a bundle, and falling back silently would hide a real packaging defect for as long as anybody cared to look. Disable takes away BOTH: a program that shipped a plist and then gained a bundle has two registrations, macOS acts on the newer one, and removing only that is the bug a person describes as \"I turned it off and it came back\"."
+  used_by = "go-downloader/godl, behind `godl config startup on`, and go-macos/tartrunner, behind `tartrunner install-agent`"
+  result = "Keeps a program running across logouts and restarts, by whichever of the two mechanisms this process can actually use — SMAppService inside an application bundle, the legacy plist everywhere else, and it says which one it used. A refusal falls back AND reports itself, because failing outright would stop a working program working the day it gained a bundle, and falling back silently would hide a real packaging defect for as long as anybody cared to look. Disable takes away BOTH: a program that shipped a plist and then gained a bundle has two registrations, macOS acts on the newer one, and removing only that is the bug a person describes as \"I turned it off and it came back\". Since v0.1.0 the plist can carry a restart interval and environment variables, and it is written atomically, so a failed reinstall leaves the previous agent in place. It is a readable file: no secret belongs in it."
 [[params.repos]]
   name = "servicemanagement"
   reach = "SMAppService, via ebitengine/purego"
